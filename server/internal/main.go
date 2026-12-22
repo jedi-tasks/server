@@ -144,7 +144,11 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	defer pgsql.Close()
+	defer func() {
+		if err := pgsql.Close(); err != nil {
+			log.Error(err)
+		}
+	}()
 
 	// Запускаем миграции в базе данных
 	// TODO: Подумать, как откатывать миграции при ошибках
@@ -296,7 +300,8 @@ func run() error {
 	if err != nil {
 		return errors.InternalServer.Wrap(err)
 	}
-	defer grpcLn.Close()
+	// gRPC-сервер сам закрывает слушатель при остановке, повторное закрытие вернёт ошибку — она не важна
+	defer func() { _ = grpcLn.Close() }()
 
 	// Настраиваем и получаем HTTP-сервер
 	httpServer, err := fiber2.GetDefaultServer(conf.ServiceName, nil)

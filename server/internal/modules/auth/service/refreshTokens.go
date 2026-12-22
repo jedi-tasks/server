@@ -57,7 +57,7 @@ func (s *AuthService) RefreshTokens(ctx context.Context, req model.RefreshTokens
 		}
 
 		// Атомарно сдвигаем текущий токен в "предыдущий" (с grace-периодом) и записываем новый как актуальный
-		if err = s.userRepository.RotateRefreshToken(ctx, claims.UserID, claims.DeviceID, newTokens.Tokens.RefreshToken, refreshTokenGraceWindow); err != nil {
+		if err = s.userRepository.RotateRefreshToken(ctx, claims.UserID, claims.DeviceID, newTokens.RefreshToken, refreshTokenGraceWindow); err != nil {
 			return newTokens, err
 		}
 
@@ -71,8 +71,8 @@ func (s *AuthService) RefreshTokens(ctx context.Context, req model.RefreshTokens
 		if err != nil {
 			return newTokens, err
 		}
-		newTokens.Tokens.AccessToken = pairTokens.AccessToken
-		newTokens.Tokens.RefreshToken = device.RefreshToken
+		newTokens.AccessToken = pairTokens.AccessToken
+		newTokens.RefreshToken = device.RefreshToken
 
 	// Переданный refresh-токен не найден ни как актуальный, ни как предыдущий в пределах grace-периода:
 	// просим пользователя разлогиниться и авторизоваться заново

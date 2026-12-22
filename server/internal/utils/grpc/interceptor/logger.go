@@ -13,7 +13,7 @@ func NewLoggerInterceptor() *LoggerInterceptor {
 	return &LoggerInterceptor{}
 }
 
-func (_ *LoggerInterceptor) Unary() grpc.UnaryServerInterceptor {
+func (*LoggerInterceptor) Unary() grpc.UnaryServerInterceptor {
 	return func(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (any, error) {
 
 		log.WithContextParams(ctx).Info(info.FullMethod)

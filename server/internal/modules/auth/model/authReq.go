@@ -12,7 +12,7 @@ type AuthRes struct {
 
 func (a AuthRes) ConvertToSignInProto() (res *proto.SignInResponse, err error) {
 
-	tokens, err := a.Tokens.ConvertToProto()
+	tokens, err := a.ConvertToProto()
 	if err != nil {
 		return nil, err
 	}
@@ -26,7 +26,7 @@ func (a AuthRes) ConvertToSignInProto() (res *proto.SignInResponse, err error) {
 
 func (a AuthRes) ConvertToSignUpProto() (res *proto.SignUpResponse, err error) {
 
-	tokens, err := a.Tokens.ConvertToProto()
+	tokens, err := a.ConvertToProto()
 	if err != nil {
 		return nil, err
 	}
