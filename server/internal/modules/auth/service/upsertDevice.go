@@ -37,15 +37,15 @@ func (s *AuthService) upsertDevice(ctx context.Context, device userModel.Device)
 			RefreshToken:      &device.RefreshToken,
 			NotificationToken: nil,
 			ApplicationInformation: userRepoModel.UpdateApplicationInformationReq{
-				BundleID: &device.ApplicationInformation.BundleID,
-				Version:  &device.ApplicationInformation.Version,
-				Build:    &device.ApplicationInformation.Build,
+				BundleID: &device.BundleID,
+				Version:  &device.Version,
+				Build:    &device.Build,
 			},
 			DeviceInformation: userRepoModel.UpdateDeviceInformationReq{
-				VersionOS: &device.DeviceInformation.VersionOS,
-				UserAgent: &device.DeviceInformation.UserAgent,
-				IPAddress: &device.DeviceInformation.IPAddress,
-				Stateless: &device.DeviceInformation.Stateless,
+				VersionOS: &device.VersionOS,
+				UserAgent: &device.UserAgent,
+				IPAddress: &device.IPAddress,
+				Stateless: &device.Stateless,
 			},
 		})
 	}

@@ -9,7 +9,7 @@ type RefreshTokensRes struct {
 func (r RefreshTokensRes) ConvertToProto() (*proto.RefreshTokensResponse, error) {
 	return &proto.RefreshTokensResponse{
 		Error:        nil,
-		AccessToken:  &r.Tokens.AccessToken,
-		RefreshToken: &r.Tokens.RefreshToken,
+		AccessToken:  &r.AccessToken,
+		RefreshToken: &r.RefreshToken,
 	}, nil
 }
