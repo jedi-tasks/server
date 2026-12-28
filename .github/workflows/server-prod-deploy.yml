@@ -7,7 +7,7 @@ on:
     tags:
       - v*
 
-# id-token — вход в Vault по GitHub OIDC в reusable-deploy
+# id-token запрашивает reusable-deploy; секреты Vault здесь не нужны: go-server-grpc и pkg публичные
 permissions:
   contents: read
   packages: write
@@ -18,14 +18,11 @@ jobs:
     uses: bonavi/devops_common/.github/workflows/reusable-deploy.yml@main
     with:
       image_name: ${{ github.repository }}
-      make_command: deploy-tasks-server
-      devops_repository: finfix/devops
-      vault_role: gh-jedi-tasks-server-deploy-prod
-      vault_pat_secret: ci/jedi-tasks/github-pat
-      vault_kubeconfig_secret: ci/jedi-tasks/tasks-server-prod-kubeconfig
-      # Сервер живёт в кластере coin: SOPS-ключ и уведомления — общие секреты coin
-      vault_sops_secret: ci/coin/helmfile-sops
-      vault_notify_secret: ci/coin/deploy-notify
-      # kube-apiserver coin-1 доступен только через WireGuard
-      vault_wireguard_secret: ci/coin/wireguard-ci
-    secrets: inherit
+      # pi — arm64. amd64 нужен, пока сервер работает и на coin-1: после переезда убрать
+      platforms: linux/amd64,linux/arm64
+      # CI записывает версию в k8s/argocd/apps, на pi выкатывает Argo CD
+      deploy_method: argocd
+      devops_repository: bonavii-home-lab/devops
+    # По имени: secrets: inherit не работает между организациями
+    secrets:
+      DEVOPS_DEPLOY_KEY: ${{ secrets.DEVOPS_DEPLOY_KEY }}
